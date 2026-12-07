@@ -11,3 +11,20 @@
 
   }
   ```
+
+  ```java
+  interface AA {
+      public void playing();
+  }
+
+  enum Sea implements AA {
+      CLASSICISM;
+
+      @Override
+      public void playing() {
+          System.out.println("12");
+      }
+  }
+
+  Sea.CLASSICISM.playing();
+  ```
