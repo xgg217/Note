@@ -1,25 +1,5 @@
 # Arrays 工具类
 
-## 概述
-
-## Arrays.toString() 打印数组
-
-+ Arrays.toString()
-
-  ```java
-  import java.util.Arrays;
-
-  int[] arr = {1, 2, 3, 4, 5};
-
-  System.out.println(Arrays.toString(arr));   // [1, 2, 3, 4, 5]
-  ```
-
-+ 转字符串
-
-  ```java
-  String s = Arrays.toString(arr);         // "[1, 1, 2, 3, 4, 5, 6, 9]"
-  ```
-
 ## Arrays.sort(arr) 排序（升序）
 
 + 排序（升序）
@@ -31,7 +11,7 @@
   Arrays.sort(arr); // [1, 1, 2, 3, 4, 5, 6, 9]
   ```
 
-+  部分排序 `[from, to)`
++ 部分排序 `[from, to)`
 
   ```java
   import java.util.Arrays;
