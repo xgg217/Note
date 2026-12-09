@@ -10,7 +10,8 @@
   ```
 
   ```java
-
+  Date d2 = new Date(58454546); // 通过指定毫秒数得到时间
+  System.out.println(d2); // Fri Jan 02 00:14:14 CST 1970
   ```
 
 ## SimpleDateFormat 日期格式化
