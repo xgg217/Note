@@ -10,7 +10,7 @@
 + 获取时间戳
 
   ```java
-  Instant now = Instant.now();
+  Instant now = Instant.now(); // 2026-12-10T01:43:45.127674300Z
   ```
 
 ## Instant --> Date
