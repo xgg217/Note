@@ -13,5 +13,6 @@
   适用场景           读多写少、随机访问     频繁头尾增删          遗留代码，不推荐新用
   ```
 
-+ 绝大多数场景用 ArrayList；只有频繁在头部插入/删除、或把列表当队列/栈用时才考虑 LinkedList（但 ArrayDeque 通常更优）
++ 绝大多数场景用 ArrayList；
++ 只有频繁在头部插入/删除、或把列表当队列/栈用时才考虑 LinkedList（但 ArrayDeque 通常更优）
 + Vector 已过时
