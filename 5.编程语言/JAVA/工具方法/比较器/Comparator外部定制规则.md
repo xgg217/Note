@@ -29,3 +29,100 @@
   comparingLong(ToLongFunction)           long                        不装箱
   comparingDouble(ToDoubleFunction)       double                      不装箱
   ```
+
+## 静态方法
+
++ 注意：`nullsFirst(null)` / `nullsLast(null)` 等价于 `nullsFirst(naturalOrder())` / `nullsLast(naturalOrder())`
+
+  ```
+  方法                 作用                           要求
+  naturalOrder()        自然顺序（升序）                元素实现 Comparable
+  reverseOrder()        自然顺序的逆序                  元素实现 Comparable
+  nullsFirst(cmp)       null 排最前，其余用 cmp         cmp 可为 null（表示自然顺序）
+  nullsLast(cmp)        null 排最后，其余用 cmp         同上
+  ```
+
+
+## 多字段级联排序
+
++ `thenComparing(keyExtractor)` 默认用 key 的自然顺序
+
++ 某个字段要降序，用 `thenComparing(keyExtractor, Comparator.reverseOrder())` ，不要在中间随意插 `.reversed()`，因为 `reversed()` 作用于它前面整条链，容易把前面的规则也反转
+
++ 原始类型字段用 `thenComparingInt`/Long/Double 避免装箱
+
+  ```java
+  // 年龄升序 → 姓名升序 → 薪资降序
+  Comparator<Person> cmp = Comparator
+          .comparingInt(Person::getAge)
+          .thenComparing(Person::getName)
+          .thenComparing(Person::getSalary, Comparator.reverseOrder());
+
+  list.sort(cmp);
+  ```
+
+## null 值处理
+
++ comparing 提取的 key 为 null 会直接 NPE
+
++ 注意 nullsFirst/nullsLast 包的是key 的比较器，不是外层比较器，位置别放错
+
+  ```java
+  Comparator<Person> byName = Comparator.comparing(
+          Person::getName,
+          Comparator.nullsLast(Comparator.naturalOrder())
+  );
+  // 或 nullsFirst
+  ```
+
+## 示例
+
++ 典型场景 1：多字段排序中某字段用自然顺序
+
+  ```java
+  // 按年龄升序，年龄相同按姓名字典序
+  Comparator<Person> cmp = Comparator
+          .comparingInt(Person::getAge)
+          .thenComparing(Person::getName, Comparator.naturalOrder());
+  thenComparing(keyExtractor, comparator) 的第二参数需要 Comparator，naturalOrder() 正好补位。其实 thenComparing(keyExtractor) 单参数版默认就是自然顺序，但显式写出更清晰，也便于后续替换。
+  ```
+
++ 典型场景 2：需要逆序的自然顺序
+
+  ```java
+  Comparator<String> desc = Comparator.naturalOrder().reversed();
+  // 等价于 Comparator.reverseOrder()
+  ```
+
++ 典型场景 3：null 安全的自然顺序
+
+  ```java
+  Comparator<String> nullSafe = Comparator.nullsLast(Comparator.naturalOrder());
+  // null 排最后，其余按字典序
+  ```
+
++ 典型场景 4：作为默认值/参数传递
+
+  ```java
+  public <T extends Comparable<? super T>> void sort(List<T> list, Comparator<T> cmp) { ... }
+  sort(list, Comparator.naturalOrder()); // 不传自定义规则时用自然顺序
+  ```
+
++ 最大值
+
+  ```java
+  List list = new ArrayList();
+  list.add("tom");
+  list.add("smith");
+  list.add("king235");
+  list.add("milan");
+
+  Object max = Collections.max(list, new Comparator() {
+      @Override
+      public int compare(Object o1, Object o2) {
+          return ((String)o1).length() - ((String)o2).length();
+      }
+  });
+  System.out.println(max); // king235
+  ```
+
