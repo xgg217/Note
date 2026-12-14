@@ -42,7 +42,6 @@
   nullsLast(cmp)        null 排最后，其余用 cmp         同上
   ```
 
-
 ## 多字段级联排序
 
 + `thenComparing(keyExtractor)` 默认用 key 的自然顺序
@@ -60,6 +59,13 @@
 
   list.sort(cmp);
   ```
+
++ `thenComparing` 与 `thenComparingInt`
+
+  + 排序键是 int / Integer → 优先 `thenComparingInt`（省装箱、语义清晰）
+  + 排序键是 long / double → 用 `thenComparingLong` / `thenComparingDouble`
+  + 排序键是 String 或其他对象 → 用 `thenComparing`
+  + 需要对 int 键自定义比较器（如降序）→ 用 `thenComparing(e -> e.getAge(), 自定义Comparator)` 更灵活
 
 ## null 值处理
 
@@ -126,3 +132,4 @@
   System.out.println(max); // king235
   ```
 
++ 在类内部实现比较方法 请使用 Comparable
