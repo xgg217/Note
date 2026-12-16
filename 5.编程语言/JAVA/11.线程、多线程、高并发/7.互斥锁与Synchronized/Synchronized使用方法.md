@@ -21,15 +21,17 @@
 + 修饰静态方法
 
   ```java
-  public static synchronized void method() {
-      // 锁对象是当前类的 Class 对象
+  class MyClass {
+      public static synchronized void method() {
+          // 锁对象是当前类的 Class 对象
+      }
   }
 
   // 等价于：
   synchronized (MyClass.class) { ... }
   ```
 
-## 方式3 修饰代码块
+## 方式3 修饰代码块 推荐
 
 + 修饰代码块
 
@@ -42,7 +44,7 @@
 
 ## 示例
 
-+ 示例
++ 示例 修饰实例方法
 
   ```java
   class SellTicket02 implements Runnable {
@@ -64,9 +66,7 @@
               e.printStackTrace();
           }
           ticktNum--;
-
       }
-
 
       @Override
       public void run() {
@@ -77,6 +77,61 @@
   }
 
   SellTicket02 t3 = new SellTicket02();
+  new Thread(t3).start();
+  new Thread(t3).start();
+  new Thread(t3).start();
+  ```
+
++ 示例 代码块加锁
+
+  ```java
+  class SellTicket03 implements Runnable {
+      public void sell() {
+          synchronized (this) {
+
+             // 同步代码
+          }
+      }
+
+      @Override
+      public void run() {
+          while (loop) {
+              sell(); // 同步方法
+          }
+      }
+
+  }
+
+  SellTicket03 t3 = new SellTicket03();
+  new Thread(t3).start();
+  new Thread(t3).start();
+  new Thread(t3).start();
+  ```
+
++ 示例3 锁加在对象上
+
+  ```java
+  class SellTicket03 implements Runnable {
+      Object obj = new  Object();
+
+      public void sell() {
+
+          synchronized (obj) {
+
+              // 同步代码
+              // ...
+          }
+
+          @Override
+          public void run() {
+              while (loop) {
+                  sell(); // 同步方法
+              }
+          }
+      }
+  }
+
+  SellTicket03 t3 = new SellTicket03();
   new Thread(t3).start();
   new Thread(t3).start();
   new Thread(t3).start();
