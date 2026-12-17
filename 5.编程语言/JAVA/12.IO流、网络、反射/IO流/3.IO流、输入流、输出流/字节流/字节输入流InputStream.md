@@ -1,8 +1,0 @@
-# InputStream
-
-## FileInputStream
-
-## BufferedInputStream
-
-
-## ObjectInputStream
