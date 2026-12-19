@@ -1,7 +1,0 @@
-# Writer
-
-## FileWriter
-
-## BufferedWriter
-
-## OutputStreamWriter
