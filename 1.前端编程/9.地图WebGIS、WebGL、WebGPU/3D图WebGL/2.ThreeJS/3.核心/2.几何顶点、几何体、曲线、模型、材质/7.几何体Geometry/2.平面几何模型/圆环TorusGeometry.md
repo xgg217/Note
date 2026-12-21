@@ -1,3 +1,0 @@
-# 圆环
-
-## TorusGeometry

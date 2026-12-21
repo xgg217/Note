@@ -1,3 +1,0 @@
-# 圆锥
-
-## ConeGeometry
