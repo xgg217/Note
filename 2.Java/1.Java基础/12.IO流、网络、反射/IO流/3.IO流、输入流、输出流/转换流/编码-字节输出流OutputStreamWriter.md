@@ -4,12 +4,22 @@
 
 + OutputStreamWriter 将 *字符* 输出流转换为 *字节* 输出流(编码)
 
++ OutputStreamWriter 是 Writer 的子类，实现将 OutputStream （字节流）包装（转换）成 Writer （字符流）
+
+## 继承关系
+
++ 继承关系
+
+  ![OutputStreamWriter继承关系](images/OutputStreamWriter继承关系.png)
+
 ## 构造方法
 
 + 构造方法
 
   ```java
   OutputStreamWriter(OutputStream out)
+  
+  // 指定编码
   OutputStreamWriter(OutputStream out, String charsetName)
   OutputStreamWriter(OutputStream out, Charset charset)
   ```

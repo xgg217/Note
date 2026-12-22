@@ -2,19 +2,28 @@
 
 ## 概述
 
-+ InputStreamReader 将 *字节* 输入流转换为 *字符* 输入流(解码)
++ `InputStreamReader` 将 *字节* 输入流转换为 *字符* 输入流(解码)
+
++ `InputStreamReader` 是 `Reader` 的子类，可以将 `InputStream` （字节流）包装（转换）成 Reader （字符流）
+
+## 继承关系
+
++ 继承关系
+
+  ![InputStreamReader继承关系](images/InputStreamReader继承关系.png)
 
 ## 构造函数
 
 + 构造方法
 
   ```java
-  // 使用平台默认编码
+  // 使用平台默认编码 不建议使用
   InputStreamReader(InputStream in)
+  InputStreamReader(InputStream in, String)
 
   // 指定编码(常用)
-  InputStreamReader(InputStream in, String charsetName)
   InputStreamReader(InputStream in, Charset charset)
+  InputStreamReader(InputStream in, String charsetName)
   ```
 
 ## 方法
